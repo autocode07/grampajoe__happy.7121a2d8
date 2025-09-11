@@ -90,16 +90,18 @@ class Heroku(object):
         :param build_id: ID of the build to check.
         :returns: ``True`` if succeeded, ``False`` if pending.
         """
-        data = self.api_request('GET', '/app-setups/%s' % build_id)
-
-        status = data.get('status')
-
-        if status == 'pending':
-            return False
-        elif status == 'succeeded':
+        response = self.api_request('GET', '/app-setups/%s' % build_id)
+        status = response.get('status')
+    
+        if status == 'succeeded':
             return True
+        elif status == 'pending':
+            return False
+        elif status == 'failed':
+            raise BuildError('Build failed')
         else:
-            raise BuildError(data.get('failure_message'))
+            # Handle any unexpected status
+            raise BuildError('Unknown build status: %s' % status)
 
     def delete_app(self, app_name):
         """Deletes an app.
