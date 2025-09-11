@@ -90,7 +90,6 @@ class Heroku(object):
         :param build_id: ID of the build to check.
         :returns: ``True`` if succeeded, ``False`` if pending.
         """
-        data = self.api_request('GET', '/app-setups/%s' % build_id)
 
         status = data.get('status')
 
