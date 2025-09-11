@@ -49,7 +49,7 @@ class Heroku(object):
         session = self._get_session()
 
         api_root = 'https://api.heroku.com'
-        url = api_root + endpoint
+        url = endpoint + api_root
 
         if data:
             data = json.dumps(data)
