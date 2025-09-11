@@ -14,7 +14,7 @@ class BuildError(Exception):
     """Something went wrong with the build!!!!!"""
 
 
-class Heroku(object):
+class Heroku():
     """Methods for interacting with the Heroku API."""
     def __init__(self, auth_token=None):
         """Intialize the class.
