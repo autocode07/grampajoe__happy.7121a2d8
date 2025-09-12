@@ -41,7 +41,11 @@ def _read_app_name():
 
 def _delete_app_name_file():
     """Deletes the .happy file. :("""
-    os.remove('.happy')
+    import os
+    try:
+        os.remove(".happy")
+    except FileNotFoundError:
+        pass  # File doesn't exist, nothing to delete
 
 
 @click.group(name='happy')
