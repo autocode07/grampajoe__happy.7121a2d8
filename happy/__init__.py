@@ -27,14 +27,14 @@ class Happy(object):
         return (data['id'], data['app']['name'])
 
     def wait(self, build_id):
-        """Waits for an app-setup build to finish.
-
-        :param build_id: ID of the app-setup build for which to wait.
-        """
         while True:
             if self._api.check_build_status(build_id):
                 break
             sleep(3)
+        """Waits for an app-setup build to finish.
+
+        :param build_id: ID of the app-setup build for which to wait.
+        """
 
     def delete(self, app_name):
         """Deletes a Heroku app.
