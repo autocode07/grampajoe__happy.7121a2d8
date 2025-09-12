@@ -34,7 +34,8 @@ def _read_app_name():
     """Reads the app name from the .happy file."""
     try:
         with click.open_file('.happy', 'r') as f:
-            return f.read().strip()
+            app_name = f.read().strip()
+        return app_name if app_name else None
     except IOError:
         return None
 
