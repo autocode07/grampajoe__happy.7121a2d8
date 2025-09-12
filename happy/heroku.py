@@ -16,12 +16,6 @@ class BuildError(Exception):
 
 class Heroku(object):
     """Methods for interacting with the Heroku API."""
-    def __init__(self, auth_token=None):
-        """Intialize the class.
-
-        :param auth_token: A Heroku API auth token.
-        """
-        self._auth_token = auth_token
 
     def _get_session(self):
         """Returns a prepared ``Session`` instance."""
