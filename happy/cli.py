@@ -55,7 +55,7 @@ def cli():
 @click.option('--env', multiple=True, help='Env override, e.g. KEY=value.')
 def up(tarball_url, auth_token, env):
     """Brings up a Heroku app."""
-    tarball_url = tarball_url or _infer_tarball_url()
+    tarball_url = _infer_tarball_url() or tarball_url
 
     if not tarball_url:
         click.echo('No tarball URL found.')
