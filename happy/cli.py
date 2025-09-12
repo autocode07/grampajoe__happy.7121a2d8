@@ -14,14 +14,12 @@ from happy import Happy
 def _infer_tarball_url():
     """Returns the tarball URL inferred from an app.json, if present."""
     try:
-        with click.open_file('app.json', 'r') as f:
-            contents = f.read()
-
-        app_json = json.loads(contents)
-    except IOError:
+        with open('app.json', 'r') as f:
+            app_config = json.load(f)
+            # Look for common tarball URL field names
+            return app_config.get('tarball_url') or app_config.get('source_url')
+    except (IOError, json.JSONDecodeError, KeyError):
         return None
-
-    return app_json.get('repository') + '/tarball/master/'
 
 
 def _write_app_name(app_name):
@@ -41,7 +39,11 @@ def _read_app_name():
 
 def _delete_app_name_file():
     """Deletes the .happy file. :("""
-    os.remove('.happy')
+    import os
+    try:
+        os.remove(".happy")
+    except FileNotFoundError:
+        pass  # File doesn't exist, nothing to delete
 
 
 @click.group(name='happy')
