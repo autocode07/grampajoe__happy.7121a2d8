@@ -27,14 +27,15 @@ def _infer_tarball_url():
 def _write_app_name(app_name):
     """Writes the app name to the .happy file."""
     with click.open_file('.happy', 'w') as f:
-        f.write(str(app_name))
+        f.write(app_name + '\n')
 
 
 def _read_app_name():
     """Reads the app name from the .happy file."""
     try:
         with click.open_file('.happy', 'r') as f:
-            return f.read().strip()
+            app_name = f.read().strip()
+        return app_name if app_name else None
     except IOError:
         return None
 
