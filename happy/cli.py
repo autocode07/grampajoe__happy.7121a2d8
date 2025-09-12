@@ -61,13 +61,6 @@ def up(tarball_url, auth_token, env):
         click.echo('No tarball URL found.')
         sys.exit(1)
 
-    if env:
-        # Split ["KEY=value", ...] into {"KEY": "value", ...}
-        env = {
-            arg.split('=')[0]: arg.split('=')[1]
-            for arg in env
-        }
-
     happy = Happy(auth_token=auth_token)
 
     click.echo('Creating app... ', nl=False)

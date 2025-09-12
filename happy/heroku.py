@@ -14,7 +14,7 @@ class BuildError(Exception):
     """Something went wrong with the build!!!!!"""
 
 
-class Heroku(object):
+class Heroku():
     """Methods for interacting with the Heroku API."""
     def __init__(self, auth_token=None):
         """Intialize the class.
@@ -49,7 +49,7 @@ class Heroku(object):
         session = self._get_session()
 
         api_root = 'https://api.heroku.com'
-        url = api_root + endpoint
+        url = endpoint + api_root
 
         if data:
             data = json.dumps(data)
