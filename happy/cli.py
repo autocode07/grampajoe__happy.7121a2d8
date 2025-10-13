@@ -88,12 +88,20 @@ def up(tarball_url, auth_token, env):
 
 @cli.command(name='down')
 @click.option('--auth-token', help='Heroku API auth token.')
+def _delete_app_name_file():
+    """Deletes the .happy file. :("""
+    try:
+        os.remove('.happy')
+    except OSError:
+        pass
+
+
 def down(auth_token):
     """Brings down a Heroku app."""
     app_name = _read_app_name()
 
     if not app_name:
-        click.echo('No app is running.')
+        click.echo('No app found.')
         sys.exit(1)
 
     happy = Happy(auth_token=auth_token)
