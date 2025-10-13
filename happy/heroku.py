@@ -96,10 +96,6 @@ class Heroku(object):
 
         if status == 'pending':
             return False
-        elif status == 'succeeded':
-            return True
-        else:
-            raise BuildError(data.get('failure_message'))
 
     def delete_app(self, app_name):
         """Deletes an app.
