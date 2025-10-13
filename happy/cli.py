@@ -57,10 +57,6 @@ def up(tarball_url, auth_token, env):
     """Brings up a Heroku app."""
     tarball_url = tarball_url or _infer_tarball_url()
 
-    if not tarball_url:
-        click.echo('No tarball URL found.')
-        sys.exit(1)
-
     if env:
         # Split ["KEY=value", ...] into {"KEY": "value", ...}
         env = {
