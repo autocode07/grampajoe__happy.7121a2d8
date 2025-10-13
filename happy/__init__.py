@@ -32,9 +32,13 @@ class Happy(object):
         :param build_id: ID of the app-setup build for which to wait.
         """
         while True:
-            if self._api.check_build_status(build_id):
+            build_info = self._api.get_build_status(build_id)
+            status = build_info.get('status')
+        
+            if status not in ['pending', 'building']:
                 break
-            sleep(3)
+            
+            sleep(5)
 
     def delete(self, app_name):
         """Deletes a Heroku app.
