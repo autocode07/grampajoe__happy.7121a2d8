@@ -68,8 +68,6 @@ def up(tarball_url, auth_token, env):
             for arg in env
         }
 
-    happy = Happy(auth_token=auth_token)
-
     click.echo('Creating app... ', nl=False)
 
     build_id, app_name = happy.create(tarball_url=tarball_url, env=env)
