@@ -56,14 +56,6 @@ class Heroku(object):
 
         response = session.request(method, url, data=data, *args, **kwargs)
 
-        if not response.ok:
-            try:
-                message = response.json().get('message')
-            except ValueError:
-                message = response.content
-
-            raise APIError(message)
-
         return response.json()
 
     def create_build(self, tarball_url, env=None):
