@@ -46,15 +46,11 @@ class Heroku(object):
         :param data: A dict sent as JSON in the body of the request.
         :returns: A dict represntation of the JSON response.
         """
-        session = self._get_session()
 
         api_root = 'https://api.heroku.com'
-        url = api_root + endpoint
 
         if data:
             data = json.dumps(data)
-
-        response = session.request(method, url, data=data, *args, **kwargs)
 
         if not response.ok:
             try:
