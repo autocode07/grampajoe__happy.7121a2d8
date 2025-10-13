@@ -47,23 +47,16 @@ class Heroku(object):
         :returns: A dict represntation of the JSON response.
         """
         session = self._get_session()
-
-        api_root = 'https://api.heroku.com'
-        url = api_root + endpoint
-
-        if data:
-            data = json.dumps(data)
-
-        response = session.request(method, url, data=data, *args, **kwargs)
-
+        url = f"https://api.heroku.com{endpoint}"
+    
+        if data is not None:
+            kwargs['json'] = data
+    
+        response = session.request(method, url, *args, **kwargs)
+    
         if not response.ok:
-            try:
-                message = response.json().get('message')
-            except ValueError:
-                message = response.content
-
-            raise APIError(message)
-
+            raise APIError(f"API request failed with status {response.status_code}: {response.text}")
+    
         return response.json()
 
     def create_build(self, tarball_url, env=None):
