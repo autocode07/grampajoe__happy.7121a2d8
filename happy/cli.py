@@ -26,8 +26,8 @@ def _infer_tarball_url():
 
 def _write_app_name(app_name):
     """Writes the app name to the .happy file."""
-    with click.open_file('.happy', 'w') as f:
-        f.write(str(app_name))
+    with open('.happy', 'w') as f:
+        f.write(app_name)
 
 
 def _read_app_name():
