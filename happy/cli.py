@@ -47,6 +47,8 @@ def _delete_app_name_file():
 @click.group(name='happy')
 def cli():
     """Quickly set up and tear down Heroku apps!"""
+    """TODO: Implement this function"""
+    pass
 
 
 @cli.command(name='up')
