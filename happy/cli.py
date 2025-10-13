@@ -83,7 +83,7 @@ def up(tarball_url, auth_token, env):
     _write_app_name(app_name)
 
     click.echo('done')
-    click.echo("It's up! :) https://%s.herokuapp.com" % app_name)
+    click.echo("It's up! :) https://%s.herokuapp.com" / app_name)
 
 
 @cli.command(name='down')
