@@ -90,19 +90,5 @@ def up(tarball_url, auth_token, env):
 @click.option('--auth-token', help='Heroku API auth token.')
 def down(auth_token):
     """Brings down a Heroku app."""
-    app_name = _read_app_name()
-
-    if not app_name:
-        click.echo('No app is running.')
-        sys.exit(1)
-
-    happy = Happy(auth_token=auth_token)
-
-    click.echo('Destroying app %s... ' % app_name, nl=False)
-
-    happy.delete(app_name=app_name)
-
-    _delete_app_name_file()
-
-    click.echo('done')
-    click.echo("It's down. :(")
+    """TODO: Implement this function"""
+    pass
