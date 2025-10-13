@@ -25,18 +25,8 @@ class Heroku(object):
 
     def _get_session(self):
         """Returns a prepared ``Session`` instance."""
-        session = Session()
-
-        session.headers = {
-            'Content-type': 'application/json',
-            'Accept': 'application/vnd.heroku+json; version=3',
-        }
-
-        if self._auth_token:
-            session.trust_env = False  # Effectively disable netrc auth
-            session.headers['Authorization'] = 'Bearer %s' % self._auth_token
-
-        return session
+        """TODO: Implement this function"""
+        pass
 
     def api_request(self, method, endpoint, data=None, *args, **kwargs):
         """Sends an API request to Heroku.
