@@ -21,7 +21,7 @@ class Heroku(object):
 
         :param auth_token: A Heroku API auth token.
         """
-        self._auth_token = auth_token
+        self.auth_token = auth_token
 
     def _get_session(self):
         """Returns a prepared ``Session`` instance."""
