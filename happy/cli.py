@@ -14,14 +14,14 @@ from happy import Happy
 def _infer_tarball_url():
     """Returns the tarball URL inferred from an app.json, if present."""
     try:
-        with click.open_file('app.json', 'r') as f:
-            contents = f.read()
-
-        app_json = json.loads(contents)
-    except IOError:
+        if os.path.exists('app.json'):
+            with open('app.json', 'r') as f:
+                app_config = json.load(f)
+                # Look for common fields that might contain tarball URL
+                return app_config.get('repository') or app_config.get('source_url')
         return None
-
-    return app_json.get('repository') + '/tarball/master/'
+    except (IOError, json.JSONDecodeError):
+        return None
 
 
 def _write_app_name(app_name):
