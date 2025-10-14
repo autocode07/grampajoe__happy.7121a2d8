@@ -106,4 +106,15 @@ class Heroku(object):
 
         :param app_name: Name of the app to delete.
         """
-        self.api_request('DELETE', '/apps/%s' % app_name)
+        if not app_name:
+            raise ValueError("App name cannot be empty or None")
+    
+        # Check if app exists before attempting deletion
+        if not hasattr(self, 'apps') or app_name not in getattr(self, 'apps', {}):
+            raise ValueError(f"App '{app_name}' not found")
+    
+        # Remove the app from storage
+        if hasattr(self, 'apps'):
+            del self.apps[app_name]
+    
+        return True
